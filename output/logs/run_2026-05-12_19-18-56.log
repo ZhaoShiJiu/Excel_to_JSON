@@ -1,0 +1,46 @@
+2026-05-12 19:18:56.704 | DEBUG    | transform.block_mapper:_load:23 — Loaded 24 block mappings
+2026-05-12 19:18:56.708 | DEBUG    | transform.row_transformer:_load:23 — Loaded 57 field synonyms
+2026-05-12 19:18:56.710 | DEBUG    | validation.schema_validator:_load:24 — Loaded validation rules for: ['basic_info', 'shareholders', 'staff', 'investments', 'branches', 'change_records']
+2026-05-12 19:18:56.711 | DEBUG    | writer.checkpoint:_load:21 — Loaded checkpoint: 0 finished sheet(s)
+2026-05-12 19:18:56.714 | DEBUG    | writer.checkpoint:save:33 — Checkpoint saved: []
+2026-05-12 19:18:56.714 | INFO     | excel.loader:load_excel_streaming:16 — Opening Excel: input\test_enterprise_report.xlsx
+2026-05-12 19:18:56.731 | DEBUG    | excel.loader:load_excel_streaming:56 — Loaded sheet '企业基本信息': 33 rows, 0 merged ranges
+2026-05-12 19:18:56.733 | DEBUG    | excel.loader:load_excel_streaming:56 — Loaded sheet '变更记录': 5 rows, 0 merged ranges
+2026-05-12 19:18:56.733 | INFO     | excel.loader:load_excel_streaming:62 — Loaded 2 sheet(s)
+2026-05-12 19:18:56.733 | INFO     | orchestrator.task_manager:run:73 — Processing sheet: '企业基本信息'
+2026-05-12 19:18:56.734 | DEBUG    | analyzer.sheet_analyzer:analyze_sheet:65 — Sheet '企业基本信息': data region rows 1-33 (33 rows)
+2026-05-12 19:18:56.734 | DEBUG    | analyzer.block_detector:detect_blocks:85 — Block detected: '股东信息（共3条数据）' at row 16, type=TABLE
+2026-05-12 19:18:56.734 | DEBUG    | analyzer.block_detector:detect_blocks:85 — Block detected: '董事监事经理信息（共5条数据）' at row 22, type=TABLE
+2026-05-12 19:18:56.734 | DEBUG    | analyzer.block_detector:detect_blocks:85 — Block detected: '对外投资信息（共2条数据）' at row 30, type=TABLE
+2026-05-12 19:18:56.735 | INFO     | analyzer.block_detector:detect_blocks:93 — Sheet '企业基本信息': detected 3 block(s): '股东信息（共3条数据）'(TABLE), '董事监事经理信息（共5条数据）'(TABLE), '对外投资信息（共2条数据）'(TABLE)
+2026-05-12 19:18:56.735 | DEBUG    | orchestrator.task_manager:run:97 — Parsing block: '股东信息（共3条数据）' (TABLE)
+2026-05-12 19:18:56.736 | DEBUG    | parsers.table_block_parser:parse_table_block:92 — Table parser: 3 records from rows 18-21 (columns: ['序号', '股东名称', '持股比例', '认缴出资额', '出资日期'])
+2026-05-12 19:18:56.737 | DEBUG    | orchestrator.task_manager:run:97 — Parsing block: '董事监事经理信息（共5条数据）' (TABLE)
+2026-05-12 19:18:56.737 | DEBUG    | parsers.table_block_parser:parse_table_block:92 — Table parser: 5 records from rows 24-29 (columns: ['序号', '姓名', '职务', '', ''])
+2026-05-12 19:18:56.737 | DEBUG    | orchestrator.task_manager:run:97 — Parsing block: '对外投资信息（共2条数据）' (TABLE)
+2026-05-12 19:18:56.737 | DEBUG    | parsers.table_block_parser:parse_table_block:92 — Table parser: 2 records from rows 32-33 (columns: ['序号', '企业名称', '投资数额', '投资比例', ''])
+2026-05-12 19:18:56.737 | DEBUG    | transform.block_mapper:map:34 — Fuzzy match: '股东信息（共3条数据）' → 'shareholders' (via '股东信息')
+2026-05-12 19:18:56.737 | DEBUG    | transform.block_mapper:map:34 — Fuzzy match: '董事监事经理信息（共5条数据）' → 'staff' (via '董事监事经理信息')
+2026-05-12 19:18:56.738 | DEBUG    | transform.block_mapper:map:34 — Fuzzy match: '对外投资信息（共2条数据）' → 'investments' (via '对外投资')
+2026-05-12 19:18:56.738 | DEBUG    | transform.json_builder:build:51 — Built JSON with keys: ['shareholders', 'staff', 'investments']
+2026-05-12 19:18:56.738 | DEBUG    | validation.data_cleaner:clean_all:49 — Data cleaner: processed 3 sections
+2026-05-12 19:18:56.740 | DEBUG    | writer.checkpoint:save:33 — Checkpoint saved: ['企业基本信息']
+2026-05-12 19:18:56.740 | INFO     | orchestrator.task_manager:run:132 — Sheet '企业基本信息' — done
+2026-05-12 19:18:56.740 | INFO     | orchestrator.task_manager:run:73 — Processing sheet: '变更记录'
+2026-05-12 19:18:56.740 | DEBUG    | analyzer.sheet_analyzer:analyze_sheet:65 — Sheet '变更记录': data region rows 1-5 (5 rows)
+2026-05-12 19:18:56.740 | DEBUG    | analyzer.block_detector:detect_blocks:85 — Block detected: '变更记录（共3条数据）' at row 1, type=TABLE
+2026-05-12 19:18:56.740 | INFO     | analyzer.block_detector:detect_blocks:93 — Sheet '变更记录': detected 1 block(s): '变更记录（共3条数据）'(TABLE)
+2026-05-12 19:18:56.740 | DEBUG    | orchestrator.task_manager:run:97 — Parsing block: '变更记录（共3条数据）' (TABLE)
+2026-05-12 19:18:56.741 | DEBUG    | parsers.table_block_parser:parse_table_block:92 — Table parser: 3 records from rows 3-5 (columns: ['序号', '变更事项', '变更日期', '变更前', '变更后'])
+2026-05-12 19:18:56.741 | DEBUG    | transform.block_mapper:map:34 — Fuzzy match: '变更记录（共3条数据）' → 'change_records' (via '变更记录')
+2026-05-12 19:18:56.741 | DEBUG    | transform.json_builder:build:51 — Built JSON with keys: ['change_records']
+2026-05-12 19:18:56.741 | DEBUG    | validation.data_cleaner:clean_all:49 — Data cleaner: processed 1 sections
+2026-05-12 19:18:56.743 | DEBUG    | writer.checkpoint:save:33 — Checkpoint saved: ['企业基本信息', '变更记录']
+2026-05-12 19:18:56.743 | INFO     | orchestrator.task_manager:run:132 — Sheet '变更记录' — done
+2026-05-12 19:18:56.743 | WARNING  | validation.schema_validator:report:72 — Validation: 3 个问题
+2026-05-12 19:18:56.743 | WARNING  | validation.schema_validator:report:74 —   [shareholders[0]] 字段'认缴出资额'应为数字，实际值: 3000万元
+2026-05-12 19:18:56.743 | WARNING  | validation.schema_validator:report:74 —   [shareholders[1]] 字段'认缴出资额'应为数字，实际值: 1250万元
+2026-05-12 19:18:56.743 | WARNING  | validation.schema_validator:report:74 —   [shareholders[2]] 字段'认缴出资额'应为数字，实际值: 750万元
+2026-05-12 19:18:56.744 | DEBUG    | writer.json_writer:open:30 — Opened JSON output: output\company.json
+2026-05-12 19:18:56.745 | INFO     | writer.json_writer:close:69 — JSON written: output\company.json (4 sections)
+2026-05-12 19:18:56.745 | INFO     | orchestrator.task_manager:run:143 — All sheets processed, clearing checkpoint

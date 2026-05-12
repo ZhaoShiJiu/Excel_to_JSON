@@ -1,0 +1,103 @@
+# 区块名称 → JSON 字段名 映射
+# Chinese block titles mapped to English JSON keys
+
+# ── 基础信息 ──
+营业执照信息: basic_info
+工商登记信息: basic_info
+企业基本信息: basic_info
+注册信息: basic_info
+
+# ── 股东与投资 ──
+股东信息: shareholders
+股东及出资信息: shareholders
+发起人信息: shareholders
+股权变更信息: equity_changes
+对外投资: investments
+对外投资信息: investments
+间接持股企业: indirect_holdings
+控制企业: controlled_companies
+境内参控股企业: domestic_holdings
+境外参控股企业: overseas_holdings
+疑似关系: suspected_relations
+
+# ── 人员 ──
+主要人员: staff
+董事监事经理信息: staff
+主要人员信息: staff
+高管信息: staff
+
+# ── 分支机构 ──
+分支机构: branches
+分支机构信息: branches
+
+# ── 变更记录 ──
+变更记录: change_records
+变更信息: change_records
+
+# ── 经营信息 ──
+招投标: bidding
+拟建项目: planned_projects
+资质证书: qualifications
+进出口信用: import_export_credit
+土地信息: land_info
+行政许可: administrative_permits
+供应商: suppliers
+纳税人资质: taxpayer_qualification
+企业年报: annual_reports
+社保信息: social_security
+企业资产状况信息: asset_status
+网站或网店信息: websites
+是否有对外提供担保信息: guarantee_info
+
+# ── 司法风险 ──
+司法案件-数据分析: judicial_analysis
+司法案件: judicial_cases
+立案信息: case_filings
+开庭公告: court_hearings
+询价评估: valuation_inquiries
+涉案地区TOP10: litigation_regions
+
+# ── 经营风险 ──
+行政处罚: penalties
+行政处罚信息: penalties
+动产抵押: mortgages
+动产抵押信息: mortgages
+经营异常: abnormal_operations
+严重违法: serious_violations
+环保处罚: environmental_penalties
+欠税公告: tax_arrears
+税收违法: tax_violations
+惩戒名单: punishment_list
+
+# ── 企业发展 ──
+融资信息-创投融资: venture_capital
+融资信息-股权融资-上市融资: equity_financing_ipo
+融资信息-股权融资-增发-A股: equity_financing_ashare
+融资信息-股权融资-增发-港股: equity_financing_hkshare
+融资信息-股权融资-增发-新三板: equity_financing_neeq
+融资信息-债券融资-存续债券: active_bonds
+融资信息-债券融资-已到期债券: expired_bonds
+企业业务: business_products
+竞品信息: competitors
+上榜榜单: rankings
+荣誉: honors
+企业公告: company_announcements
+相关公告: related_announcements
+
+# ── 知识产权 ──
+知识产权: intellectual_property
+知识产权信息: intellectual_property
+商标信息: trademarks
+商标文书: trademark_documents
+专利信息: patents
+微信公众号: wechat_accounts
+
+# ── 历史信息 ──
+历史营业执照信息: historical_basic_info
+历史法定代表人: historical_legal_representatives
+历史主要人员: historical_staff
+历史对外投资: historical_investments
+历史开庭公告: historical_court_hearings
+历史股权出质: historical_equity_pledges
+历史行政许可: historical_permits
+历史荣誉: historical_honors

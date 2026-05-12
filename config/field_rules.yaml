@@ -1,0 +1,41 @@
+# 字段校验规则
+# Field validation rules — non-fatal, errors are logged only
+
+basic_info:
+  required:
+    - 企业名称
+    - 统一社会信用代码
+  types:
+    注册资本: numeric
+    实缴资本: numeric
+    成立日期: date
+    核准日期: date
+
+shareholders:
+  required:
+    - 股东名称
+    - 持股比例
+  types:
+    持股比例: numeric
+    认缴出资额: numeric
+    实缴出资额: numeric
+
+staff:
+  required:
+    - 姓名
+    - 职务
+
+investments:
+  required:
+    - 企业名称
+
+branches:
+  required:
+    - 分支机构名称
+
+change_records:
+  required:
+    - 变更事项
+    - 变更日期
+  types:
+    变更日期: date

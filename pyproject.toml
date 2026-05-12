@@ -1,0 +1,21 @@
+[project]
+name = "excel-to-json"
+version = "1.0.0"
+description = "Streaming Excel-to-JSON converter with block detection for semi-structured documents"
+requires-python = ">=3.12"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pyyaml>=6.0.2",
+    "pydantic>=2.10.0",
+    "typer>=0.15.0",
+    "rich>=13.9.0",
+    "orjson>=3.10.0",
+    "loguru>=0.7.3",
+]
+
+[project.scripts]
+excel2json = "main:app"
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
