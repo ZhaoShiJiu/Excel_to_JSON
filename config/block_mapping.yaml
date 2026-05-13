@@ -12,6 +12,8 @@
 股东及出资信息: shareholders
 发起人信息: shareholders
 股权变更信息: equity_changes
+股权出质: equity_pledges
+质押明细: pledge_details
 对外投资: investments
 对外投资信息: investments
 间接持股企业: indirect_holdings
@@ -25,6 +27,7 @@
 董事监事经理信息: staff
 主要人员信息: staff
 高管信息: staff
+核心人员: core_members
 
 # ── 分支机构 ──
 分支机构: branches
@@ -48,26 +51,57 @@
 企业资产状况信息: asset_status
 网站或网店信息: websites
 是否有对外提供担保信息: guarantee_info
+招聘: recruitment
+抽查检查: inspections
+电信许可: telecom_permits
+客户: customers
+广告审查: advertising_review
+双随机抽查: random_inspections
+产权交易: property_transactions
+资产拍卖: asset_auctions
+
+# ── 担保与抵押 ──
+担保信息: guarantees
+对外提供担保信息: guarantees
+动产抵押: mortgages
+动产抵押信息: mortgages
+土地抵押: land_mortgages
 
 # ── 司法风险 ──
 司法案件-数据分析: judicial_analysis
 司法案件: judicial_cases
 立案信息: case_filings
 开庭公告: court_hearings
+失信被执行人: dishonest_persons
+被执行人: enforcement_targets
+限制高消费: spending_restrictions
+终本案件: terminated_cases
+裁判文书: judgments
+法院公告: court_notices
+送达公告: service_notices
+破产重整: bankruptcy
+股权冻结: equity_freezes
+司法拍卖: judicial_auctions
+评估结果: appraisal_results
+选定评估机构: appraisal_agencies
+诉前调解: pre_litigation_mediation
+限制出境: exit_restrictions
 询价评估: valuation_inquiries
 涉案地区TOP10: litigation_regions
 
 # ── 经营风险 ──
 行政处罚: penalties
 行政处罚信息: penalties
-动产抵押: mortgages
-动产抵押信息: mortgages
 经营异常: abnormal_operations
 严重违法: serious_violations
 环保处罚: environmental_penalties
 欠税公告: tax_arrears
 税收违法: tax_violations
 惩戒名单: punishment_list
+简易注销: simplified_cancellation
+注销备案: cancellation_records
+清算信息: liquidation
+劳动仲裁: labor_arbitration
 
 # ── 企业发展 ──
 融资信息-创投融资: venture_capital
@@ -83,6 +117,7 @@
 荣誉: honors
 企业公告: company_announcements
 相关公告: related_announcements
+投资机构: investment_institutions
 
 # ── 知识产权 ──
 知识产权: intellectual_property
@@ -90,6 +125,13 @@
 商标信息: trademarks
 商标文书: trademark_documents
 专利信息: patents
+集成电路布图: ic_layouts
+作品著作权: copyrights
+软件著作权: software_copyrights
+备案网站: registered_websites
+标准信息: standards
+小程序: mini_programs
+微博: weibo
 微信公众号: wechat_accounts
 
 # ── 历史信息 ──
@@ -101,3 +143,21 @@
 历史股权出质: historical_equity_pledges
 历史行政许可: historical_permits
 历史荣誉: historical_honors
+历史股东信息: historical_shareholders
+历史股东及出资信息: historical_shareholders
+历史失信被执行人: historical_dishonest_persons
+历史被执行人: historical_enforcement_targets
+历史限制高消费: historical_spending_restrictions
+历史终本案件: historical_terminated_cases
+历史裁判文书: historical_judgments
+历史法院公告: historical_court_notices
+历史行政处罚: historical_penalties
+历史经营异常: historical_abnormal_operations
+历史严重违法: historical_serious_violations
+历史欠税公告: historical_tax_arrears
+历史动产抵押: historical_mortgages
+历史司法拍卖: historical_judicial_auctions
+历史变更记录: historical_change_records
+历史主要人员信息: historical_staff
+历史高管信息: historical_staff
+历史对外投资信息: historical_investments

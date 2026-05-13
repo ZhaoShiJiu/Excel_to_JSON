@@ -22,6 +22,9 @@ dev = [
 [project.scripts]
 excel2json = "main:app"
 
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.ruff]
 target-version = "py312"
 line-length = 100
@@ -34,7 +37,7 @@ quote-style = "double"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = ["src"]
 
 [build-system]
 requires = ["setuptools>=75.0"]

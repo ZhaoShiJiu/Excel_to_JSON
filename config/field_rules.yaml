@@ -39,3 +39,32 @@ change_records:
     - 变更日期
   types:
     变更日期: date
+
+bidding:
+  required:
+    - 项目名称
+  types:
+    金额: numeric
+
+judicial_cases:
+  required:
+    - 案件名称
+  types:
+    案件数量: numeric
+
+penalties:
+  required:
+    - 处罚内容
+  types:
+    处罚金额: numeric
+
+intellectual_property:
+  required:
+    - 名称
+
+annual_reports:
+  required:
+    - 年份
+  types:
+    资产总额: numeric
+    负债总额: numeric
