@@ -37,13 +37,13 @@ class BlockMapper:
             logger.debug(f"Stripped match: '{block_name}' → '{self.mapping[clean]}' (via '{clean}')")
             return self.mapping[clean]
 
-        # 3. Fuzzy substring — prefer longest matching key first
+        # 3. Fuzzy prefix — block name must start with the mapping key
         best_match = None
         best_len = 0
         for cn_name, json_key in self.mapping.items():
             if len(cn_name) <= 2:
                 continue  # skip very short keys (too ambiguous)
-            if cn_name in block_name and len(cn_name) > best_len:
+            if clean.startswith(cn_name) and len(cn_name) > best_len:
                 best_match = json_key
                 best_len = len(cn_name)
 

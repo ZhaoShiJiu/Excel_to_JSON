@@ -6,11 +6,11 @@ logger = get_logger()
 
 
 class StreamingJSONWriter:
-    """Write JSON incrementally — avoids loading entire structure in memory.
+    """Write JSON section by section.
 
     Strategy for a single file:
         1. Open file, write "{"
-        2. For each section, write '"key": value,' (streaming)
+        2. For each section, write '"key": value,'
         3. Write closing "}"
     """
 

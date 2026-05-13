@@ -6,17 +6,13 @@ from utils.logger import get_logger
 logger = get_logger()
 
 
-def load_excel_streaming(filepath: Path) -> list[SheetContext]:
-    """Load Excel and extract sheet data with merged cell support.
+def load_excel(filepath: Path) -> list[SheetContext]:
+    """Load Excel workbook and extract all sheet data with merged cell support.
 
-    Uses a single-pass approach with normal mode (not read_only):
-      - Many exported Excel files (e.g., from qcc.com) use formatting
-        that breaks openpyxl's read_only parser.
-      - Enterprise credit reports are typically < 10K rows, so
-        normal-mode loading is perfectly adequate.
-
-    Row iteration via iter_rows(values_only=True) remains memory-efficient
-    as only one row is materialized at a time.
+    Uses normal mode (not read_only) because many exported Excel files
+    (e.g., from qcc.com) use formatting that breaks openpyxl's read_only parser.
+    Enterprise credit reports are typically < 10K rows per sheet, so
+    loading everything into memory is acceptable.
     """
     logger.info(f"Opening Excel: {filepath}")
 

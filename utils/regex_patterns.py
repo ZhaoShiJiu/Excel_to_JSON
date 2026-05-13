@@ -1,10 +1,18 @@
 import re
 
-# Block title: Chinese-starting, with count/条数据 OR ending with section keywords
+# Block title: Chinese-starting, with count/条数据, OR ending with section keywords.
+# The suffix-based alternative is the primary mechanism for bare titles like
+# 行政处罚, 动产抵押, 经营异常, etc. These suffix keywords are chosen to cover
+# common block title endings in credit reports while avoiding field names like
+# 企业名称, 法定代表人, 登记状态.
 BLOCK_TITLE_PATTERN = re.compile(
-    r"^[一-龥].*(?:\d+|条数据)"          # has number or "条数据"
-    r"|"                                 # OR
-    r"^[一-龥]+(?:信息|记录|情况|明细|列表|目录)$"  # ends with section keyword
+    r"^[一-龥].*(?:\d+|条数据)"            # has number or "条数据"
+    r"|"                                   # OR
+    r"^[一-龥]+(?:信息|记录|情况|明细|列表|目录"
+    r"|处罚|抵押|异常|违法|评估|信用|公告|名单|案件"
+    r"|分析|融资|投资|项目|证书|数据|人员|变更|许可"
+    r"|资质|备案|担保|欠税|惩戒|严重|机构|年报"
+    r"|投标|关系)$"                            # ends with section keyword
 )
 
 # Detect "序号" column in header row → table block

@@ -59,9 +59,17 @@ class JSONBuilder:
                     result[json_key] = existing + data
                     logger.debug(f"Concatenated list for '{json_key}' ({len(existing)}+{len(data)} items)")
                 else:
-                    # Type mismatch or non-mergeable — keep the new data
-                    logger.debug(f"Overwriting '{json_key}' (type mismatch, old={type(existing).__name__}, new={type(data).__name__})")
-                    result[json_key] = data
+                    # Type mismatch — prefer non-empty data
+                    existing_empty = (isinstance(existing, dict) and len(existing) == 0) or (isinstance(existing, list) and len(existing) == 0)
+                    new_empty = (isinstance(data, dict) and len(data) == 0) or (isinstance(data, list) and len(data) == 0)
+                    if existing_empty and not new_empty:
+                        result[json_key] = data
+                        logger.debug(f"Replaced empty '{json_key}' with non-empty {type(data).__name__}")
+                    elif new_empty and not existing_empty:
+                        logger.debug(f"Ignored empty data for '{json_key}', keeping non-empty {type(existing).__name__}")
+                    else:
+                        result[json_key] = data
+                        logger.debug(f"Overwriting '{json_key}' (type mismatch, old={type(existing).__name__}, new={type(data).__name__})")
             else:
                 result[json_key] = data
 

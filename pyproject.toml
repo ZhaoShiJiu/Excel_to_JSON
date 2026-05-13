@@ -1,7 +1,7 @@
 [project]
 name = "excel-to-json"
 version = "1.0.0"
-description = "Streaming Excel-to-JSON converter with block detection for semi-structured documents"
+description = "Excel-to-JSON converter with block detection for semi-structured documents"
 requires-python = ">=3.12"
 dependencies = [
     "openpyxl>=3.1.5",
@@ -9,12 +9,32 @@ dependencies = [
     "pydantic>=2.10.0",
     "typer>=0.15.0",
     "rich>=13.9.0",
-    "orjson>=3.10.0",
     "loguru>=0.7.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.8.0",
 ]
 
 [project.scripts]
 excel2json = "main:app"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
 
 [build-system]
 requires = ["setuptools>=75.0"]

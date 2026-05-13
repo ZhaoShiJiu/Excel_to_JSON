@@ -22,8 +22,7 @@ class MergedCellExpander:
         for min_row, min_col, max_row, max_col in sheet.merged_ranges:
             # Find the anchor cell value (top-left of the merge range)
             anchor_value = ""
-            for row_data in sheet._rows:
-                row_idx = sheet._rows.index(row_data) + 1
+            for row_idx, row_data in enumerate(sheet._rows, start=1):
                 if row_idx == min_row:
                     col_idx = min_col - 1  # 0-indexed
                     if col_idx < len(row_data):

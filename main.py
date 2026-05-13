@@ -1,7 +1,7 @@
 """Excel to JSON -- Enterprise Credit Report Semi-Structured Converter
 
-Streaming Excel-to-JSON converter with block detection
-for semi-structured enterprise credit reports.
+Excel-to-JSON converter with block detection for
+semi-structured enterprise credit reports.
 """
 
 import time
@@ -166,22 +166,24 @@ def resume():
     """Show current checkpoint status."""
     from writer.checkpoint import CheckpointManager
 
-    cp_path = settings.output_dir / settings.checkpoint_file
-    if not cp_path.exists():
-        console.print("[yellow][!] No checkpoint found. No files have been processed yet.[/yellow]")
+    cp_files = sorted(settings.output_dir.glob(".checkpoint_*.json"))
+    if not cp_files:
+        console.print("[yellow][!] No checkpoints found. No files have been processed yet.[/yellow]")
         return
 
-    cpm = CheckpointManager(cp_path)
-    data = cpm.data
+    for cp_path in cp_files:
+        cpm = CheckpointManager(cp_path)
+        data = cpm.data
 
-    table = Table(title="Checkpoint Status", box=box.ROUNDED)
-    table.add_column("Item", style="cyan")
-    table.add_column("Value", style="white")
-    table.add_row("File", data.get("file", "-"))
-    table.add_row("Completed Sheets", str(len(data.get("finished_sheets", []))))
-    for sheet in data.get("finished_sheets", []):
-        table.add_row("  [OK] Done", sheet)
-    console.print(table)
+        table = Table(title=f"Checkpoint: {cp_path.name}", box=box.ROUNDED)
+        table.add_column("Item", style="cyan")
+        table.add_column("Value", style="white")
+        table.add_row("File", data.get("file", "-"))
+        table.add_row("Completed Sheets", str(len(data.get("finished_sheets", []))))
+        for sheet in data.get("finished_sheets", []):
+            table.add_row("  [OK] Done", sheet)
+        console.print(table)
+        console.print()
 
 
 @app.command()
@@ -224,7 +226,7 @@ def _print_banner():
     console.print(Panel.fit(
         "[bold cyan]Excel -> JSON[/bold cyan]\n"
         "[dim]Enterprise Credit Report Converter[/dim]\n"
-        "[dim]Semi-structured docs | Block detection | Streaming[/dim]",
+        "[dim]Semi-structured docs | Block detection[/dim]",
         border_style="cyan",
     ))
     console.print()

@@ -115,22 +115,36 @@ def _is_block_title(
     if chinese_ratio(text) < 0.3:
         return False
 
-    # Must be in column 1 (first non-empty cell of row)
-    # Already checked by construction
-
-    # The next row should contain field names or a table header
-    if row_idx >= len(rows):
-        return False
-    next_row = rows[row_idx]  # row_idx → 0-indexed next row
-    next_text = " ".join(
-        normalize_text(c.value) for c in next_row
+    # Block title rows have few non-empty cells (title + optional count).
+    # Rows with many cells are data rows, not titles.
+    current_row = rows[row_idx - 1]
+    non_empty_in_row = sum(
+        1 for c in current_row
         if c.value is not None and normalize_text(c.value)
     )
-    if not next_text.strip():
+    if non_empty_in_row > 3:
         return False
 
-    # Next row should have Chinese content or "序号"
-    if chinese_ratio(next_text) < 0.2 and "序号" not in next_text:
+    # Look ahead up to 5 rows to find a non-empty row with field/data content.
+    # Some sheets (e.g., 经营风险) have empty rows between block titles and data.
+    found_content_row = False
+    for lookahead in range(5):
+        next_idx = row_idx + lookahead
+        if next_idx >= len(rows):
+            break
+        next_row = rows[next_idx]
+        next_text = " ".join(
+            normalize_text(c.value) for c in next_row
+            if c.value is not None and normalize_text(c.value)
+        )
+        if not next_text.strip():
+            continue
+        # Found a non-empty row — check if it has Chinese content or "序号"
+        if chinese_ratio(next_text) >= 0.2 or "序号" in next_text:
+            found_content_row = True
+            break
+
+    if not found_content_row:
         return False
 
     return True
@@ -153,12 +167,52 @@ def _classify_block_type(
     if TABLE_HEADER_PATTERN.search(next_text):
         return BlockType.TABLE
 
+    # If the row after the title is all-labels (every cell looks like
+    # a Chinese field name with no value-like content), this block may
+    # be a complex table/layout — mark as UNKNOWN so fallback parsing
+    # can try both KV and TABLE strategies.
+    if _row_is_all_labels(next_row):
+        return BlockType.UNKNOWN
+
     # KV blocks have multiple Chinese field names side by side (key value)
     # or the row is mostly Chinese (field names)
     if chinese_ratio(next_text) >= 0.4:
         return BlockType.KV
 
     return BlockType.KV  # default for Chinese documents
+
+
+def _row_is_all_labels(row: list[Cell]) -> bool:
+    """Check if every non-empty cell in a row looks like a field label.
+
+    A cell is label-like if it: has no digits, no value markers (万元, %, dates),
+    is short (< 15 chars), and Chinese-dominant.
+    Returns True only if there are at least 2 non-empty cells and ALL of them
+    are label-like — this distinguishes label-only header rows from real KV data.
+    """
+    non_empty = [
+        normalize_text(c.value)
+        for c in row
+        if c.value is not None and normalize_text(c.value)
+    ]
+    if len(non_empty) < 3:
+        return False
+
+    for text in non_empty:
+        # Has digits → value, not label
+        if any(ch.isdigit() for ch in text):
+            return False
+        # Has value markers → value, not label
+        if any(kw in text for kw in ("万", "元", "%", "年", "月", "日")):
+            return False
+        # Long text → value (address, description), not label
+        if len(text) > 15:
+            return False
+        # Must be Chinese-dominant to be a label
+        if chinese_ratio(text) < 0.4:
+            return False
+
+    return True
 
 
 def _is_disclaimer(text: str) -> bool:

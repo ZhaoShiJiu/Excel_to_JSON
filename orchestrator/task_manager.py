@@ -1,6 +1,6 @@
 from pathlib import Path
 from settings import Settings
-from excel.loader import load_excel_streaming
+from excel.loader import load_excel
 from excel.merged_cell_handler import MergedCellExpander
 from analyzer.sheet_analyzer import analyze_sheet
 from analyzer.block_detector import detect_blocks, BlockType
@@ -62,8 +62,8 @@ class TaskManager:
         )
         checkpoint.set_file(input_path.name)
 
-        # Load Excel (streaming)
-        sheets = load_excel_streaming(input_path)
+        # Load Excel
+        sheets = load_excel(input_path)
         if not sheets:
             logger.warning("No sheets found in workbook")
             return self.settings.output_dir / output_name
@@ -146,7 +146,15 @@ class TaskManager:
                     elif isinstance(existing, list) and isinstance(data, list):
                         all_sections[key] = existing + data
                     else:
-                        all_sections[key] = data
+                        # Type mismatch — prefer non-empty data
+                        existing_empty = (isinstance(existing, dict) and len(existing) == 0) or (isinstance(existing, list) and len(existing) == 0)
+                        new_empty = (isinstance(data, dict) and len(data) == 0) or (isinstance(data, list) and len(data) == 0)
+                        if existing_empty and not new_empty:
+                            all_sections[key] = data
+                        elif new_empty and not existing_empty:
+                            pass  # keep existing non-empty data
+                        else:
+                            all_sections[key] = data
                 else:
                     all_sections[key] = data
 

@@ -36,7 +36,7 @@ def parse_table_block(
         row_text = " ".join(
             str(c.value) for c in row if c.value is not None
         )
-        if "序号" in row_text or "序号" in row_text:
+        if "序号" in row_text:
             header_row_idx = candidate_idx
             header_cells_raw = [c.value for c in row]
             break
@@ -73,14 +73,13 @@ def parse_table_block(
             first_val = normalize_text(c.value)
             if first_val:
                 break
-        # Check if first cell is a block title (Chinese-starting, ends with number or section keyword)
         if first_val and BLOCK_TITLE_PATTERN.match(first_val):
             break
 
-        # Build record dict
+        # Build record dict — only keep columns with non-empty values
         record: dict[str, str] = {}
         for idx, col_name in enumerate(columns):
-            if idx < len(values) and values[idx]:
+            if idx < len(values) and values[idx] and not is_placeholder(values[idx]):
                 record[col_name] = values[idx]
 
         if record:

@@ -1,5 +1,0 @@
-2026-05-12 19:17:49.046 | DEBUG    | transform.block_mapper:_load:23 — Loaded 24 block mappings
-2026-05-12 19:17:49.051 | DEBUG    | transform.row_transformer:_load:23 — Loaded 57 field synonyms
-2026-05-12 19:17:49.053 | DEBUG    | validation.schema_validator:_load:24 — Loaded validation rules for: ['basic_info', 'shareholders', 'staff', 'investments', 'branches', 'change_records']
-2026-05-12 19:17:49.055 | DEBUG    | writer.checkpoint:save:33 — Checkpoint saved: []
-2026-05-12 19:17:49.055 | INFO     | excel.loader:load_excel_streaming:15 — Opening Excel: input\test_enterprise_report.xlsx
